@@ -1,0 +1,1 @@
+ALTER TABLE categories ADD COLUMN image_id INTEGER REFERENCES images(id) ON DELETE SET NULL;
