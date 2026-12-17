@@ -1,0 +1,10 @@
+CREATE TABLE admins(id INTEGER PRIMARY KEY,username TEXT UNIQUE,salt TEXT,hash TEXT,role TEXT DEFAULT 'admin');
+CREATE TABLE sessions(sid TEXT PRIMARY KEY,admin_id INTEGER,exp INTEGER);
+CREATE TABLE categories(id INTEGER PRIMARY KEY,name TEXT NOT NULL,sort INTEGER DEFAULT 0,active INTEGER DEFAULT 1);
+CREATE TABLE products(id INTEGER PRIMARY KEY,name TEXT NOT NULL,description TEXT,price REAL NOT NULL,sale_price REAL,category_id INTEGER,stock REAL DEFAULT 0,sku TEXT,available INTEGER DEFAULT 1,featured INTEGER DEFAULT 0,bestseller INTEGER DEFAULT 0,unit TEXT DEFAULT 'piece',images TEXT DEFAULT '[]',created INTEGER DEFAULT (unixepoch()));
+CREATE INDEX p_cat ON products(category_id);
+CREATE TABLE images(id INTEGER PRIMARY KEY,mime TEXT,data BLOB);
+CREATE TABLE banners(id INTEGER PRIMARY KEY,title TEXT,subtitle TEXT,description TEXT,button_text TEXT,button_link TEXT,image_id INTEGER,mobile_image_id INTEGER,active INTEGER DEFAULT 1,sort INTEGER DEFAULT 0);
+CREATE TABLE orders(id INTEGER PRIMARY KEY,code TEXT UNIQUE,name TEXT,phone TEXT,address TEXT,items TEXT,subtotal REAL,shipping REAL,total REAL,status TEXT DEFAULT 'new',created INTEGER DEFAULT (unixepoch()));
+CREATE TABLE settings(k TEXT PRIMARY KEY,v TEXT);
+INSERT INTO settings VALUES('whatsapp',''),('shipping_fee','0'),('store_name','عطارة أولاد شبل');

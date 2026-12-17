@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS discounts (
+  id INTEGER PRIMARY KEY,
+  code TEXT NOT NULL UNIQUE,
+  type TEXT NOT NULL DEFAULT 'percentage' CHECK(type IN ('percentage','fixed')),
+  value REAL NOT NULL DEFAULT 0,
+  min_subtotal REAL NOT NULL DEFAULT 0,
+  max_uses INTEGER NOT NULL DEFAULT 0,
+  uses INTEGER NOT NULL DEFAULT 0,
+  active INTEGER NOT NULL DEFAULT 1,
+  created INTEGER NOT NULL DEFAULT (unixepoch())
+);

@@ -1,0 +1,17 @@
+{
+  "name": "awlad-shebl-market-attar",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Arabic RTL grocery and attar e-commerce store on Cloudflare Workers and D1",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:local": "wrangler d1 migrations apply awlad-shebl --local",
+    "db:remote": "wrangler d1 migrations apply awlad-shebl --remote",
+    "check": "node --check src/index.js && node --check public/admin.js && node --check public/store.js",
+    "test": "python3 tests/test_transactions.py"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
