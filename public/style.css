@@ -17,3 +17,8 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none!important}
 .hero{background-color:var(--navy)}
 .hero-copy{max-width:min(680px,100%)}
 @media(max-width:600px){.filters select{width:100%;padding:9px}.filters{width:100%}.product-card:hover{transform:none}}
+
+/* Full banner display: preserve complete artwork on desktop and mobile. */
+.hero.has-banner{display:block;min-height:0;height:auto;padding:0;background-color:#0b1c34;background-image:none!important;aspect-ratio:auto;}
+.hero.has-banner:before,.hero.has-banner:after,.hero.has-banner .hero-shade,.hero.has-banner .hero-copy,.hero.has-banner .hero-stamp,.hero.has-banner .hero-dots{display:none!important;}
+.hero-image{display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;margin:0 auto;}
