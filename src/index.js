@@ -56,14 +56,17 @@ export default {
   try {
    if (path.startsWith('/api/') && !originAllowed(req) && !['GET','HEAD','OPTIONS'].includes(method)) return fail('طلب غير موثوق',403);
    if (method==='OPTIONS') return new Response(null,{status:204,headers:{'allow':'GET,POST,PUT,PATCH,DELETE,OPTIONS'}});
+   if (path==='/api/setup/status' && method==='GET') {
+    const count=await DB.prepare('SELECT COUNT(*) AS n FROM admins').first();
+    return json({setupRequired:Number(count.n)===0});
+   }
    if (path==='/api/setup' && method==='POST') {
-    const b=await readJSON(req), count=await DB.prepare('SELECT COUNT(*) AS n FROM admins').first();
-    if (count.n!==0 || !env.SETUP_TOKEN || !b.token || b.token!==env.SETUP_TOKEN) return fail('إعداد المدير الأول غير متاح أو رمز الإعداد غير صحيح',403);
+    const b=await readJSON(req);
     const username=clampText(b.username,40), password=String(b.password||'');
     if (!/^[\p{L}\p{N}_.-]{3,40}$/u.test(username) || password.length<12) return fail('اسم المستخدم يجب أن يكون 3 أحرف على الأقل وكلمة المرور 12 حرفاً على الأقل',400);
     const salt=random(16), hash=await passwordHash(password,salt);
-    try { await DB.prepare('INSERT INTO admins(username,salt,hash,role) VALUES(?,?,?,?)').bind(username,salt,hash,'admin').run(); }
-    catch { return fail('تعذر إنشاء المدير. قد يكون اسم المستخدم مستخدماً.',409); }
+    const result=await DB.prepare('INSERT INTO admins(username,salt,hash,role) SELECT ?,?,?,? WHERE NOT EXISTS (SELECT 1 FROM admins)').bind(username,salt,hash,'admin').run();
+    if (Number(result.meta.changes)!==1) return fail('تم إنشاء المدير الأول بالفعل. سجّل الدخول.',403);
     return json({ok:true,message:'تم إنشاء المدير الأول'});
    }
    if (path==='/api/login' && method==='POST') {
