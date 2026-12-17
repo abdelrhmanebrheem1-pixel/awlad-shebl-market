@@ -86,7 +86,13 @@ export default {
    if ((match=path.match(/^\/api\/img\/(\d+)$/)) && method==='GET') {
     const image=await DB.prepare('SELECT mime,data FROM images WHERE id=?').bind(match[1]).first();
     if (!image) return new Response('',{status:404});
-    return new Response(image.data,{headers:{'content-type':image.mime,'x-content-type-options':'nosniff','cache-control':'public,max-age=31536000,immutable'}});
+    const bytes=image.data instanceof Uint8Array?image.data:new Uint8Array(image.data);
+    const isPNG=bytes.length>=8&&bytes[0]===137&&bytes[1]===80&&bytes[2]===78&&bytes[3]===71&&bytes[4]===13&&bytes[5]===10&&bytes[6]===26&&bytes[7]===10;
+    const isJPEG=bytes.length>=3&&bytes[0]===255&&bytes[1]===216&&bytes[2]===255;
+    const isWEBP=bytes.length>=12&&String.fromCharCode(...bytes.slice(0,4))==='RIFF'&&String.fromCharCode(...bytes.slice(8,12))==='WEBP';
+    const mime=isPNG?'image/png':isJPEG?'image/jpeg':isWEBP?'image/webp':image.mime;
+    if(!['image/png','image/jpeg','image/webp'].includes(mime)) return new Response('',{status:415});
+    return new Response(bytes,{headers:{'content-type':mime,'x-content-type-options':'nosniff','cache-control':'no-store'}});
    }
    if (path==='/api/settings' && method==='GET') return json(await getSettings(DB));
    if (path==='/api/categories' && method==='GET') return json((await DB.prepare('SELECT id,name,sort FROM categories WHERE active=1 ORDER BY sort,id').all()).results);
