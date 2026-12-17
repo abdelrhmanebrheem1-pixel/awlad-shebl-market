@@ -10,5 +10,5 @@ run_worker_first = ["/api/*"]
 [[d1_databases]]
 binding = "DB"
 database_name = "awlad-shebl"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "1469a771-ada7-409a-a272-dc913466f21b"
 migrations_dir = "migrations"
