@@ -179,7 +179,22 @@ export default {
     const order=await DB.prepare('SELECT code,status,items,total,created FROM orders WHERE code=? AND phone=?').bind(match[1],phone).first();
     return order?json(order):fail('لم نعثر على طلب بهذه البيانات',404);
    }
-   if(!path.startsWith('/api/admin/')) return env.ASSETS.fetch(req);
+   if(!path.startsWith('/api/admin/')) {
+    const asset=await env.ASSETS.fetch(req);
+    if([ '/', '/index.html', '/admin.html', '/store.js', '/admin.js' ].includes(path) && asset.ok) {
+      let body=await asset.text();
+      body=body.replaceAll('عطارة أولاد شبل','ماركت وعطارة شومان')
+        .replaceAll('أولاد شبل','شومان')
+        .replaceAll('اولاد شبل','شومان')
+        .replaceAll('AWLAD SHEBL MARKET & ATTAR','SHOMAN MARKET & ATTAR')
+        .replaceAll('ماركت وماركت وعطارة شومان','ماركت وعطارة شومان');
+      const headers=new Headers(asset.headers);
+      headers.delete('content-length'); headers.delete('etag');
+      headers.set('cache-control','no-store');
+      return new Response(body,{status:asset.status,statusText:asset.statusText,headers});
+    }
+    return asset;
+   }
    const session=await getAdmin(req,env), authError=requireAdmin(session);
    if(authError) return authError;
    if(path==='/api/admin/me' && method==='GET') return json({id:session.admin_id,username:session.username,role:session.role});
