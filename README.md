@@ -26,37 +26,31 @@
 
 ## إعداد GitHub وCloudflare
 
-1. فك ضغط المشروع وارفع محتوياته إلى مستودع GitHub.
-2. افتح مجلد المشروع في Codespaces أو جهاز عليه Node.js.
-3. نفّذ:
+تم إنشاء قاعدة D1 باسم `awlad-shebl` وربط معرّفها بالفعل داخل `wrangler.toml`. كما تم تطبيق ملفات migrations الأربعة على القاعدة البعيدة وتسجيلها في `d1_migrations`. لا تنشئ قاعدة ثانية ولا تستبدل معرّف القاعدة الحالي.
+
+لإعداد Worker لأول مرة:
+
+1. افتح المشروع في Codespaces أو جهاز عليه Node.js 20 أو أحدث.
+2. نفّذ:
    ```bash
    npm install
    ```
-4. أنشئ قاعدة D1:
-   ```bash
-   npx wrangler d1 create awlad-shebl
-   ```
-5. انسخ `database_id` الذي يظهر لك وضعه مكان `REPLACE_WITH_YOUR_D1_DATABASE_ID` داخل `wrangler.toml`.
-6. طبّق ملفات قاعدة البيانات بالترتيب:
-   ```bash
-   npx wrangler d1 migrations apply awlad-shebl --remote
-   ```
-7. أنشئ رمزاً قوياً لإعداد المدير الأول، ثم أضفه كـ Secret:
+3. أضف رمز إعداد قوي للمدير الأول كـ Secret:
    ```bash
    npx wrangler secret put SETUP_TOKEN
    ```
-8. انشر:
+4. انشر Worker والملفات الثابتة:
    ```bash
    npx wrangler deploy
    ```
-9. أنشئ حساب المدير الأول مرة واحدة فقط، باستبدال النطاق والرمز واسم المستخدم وكلمة المرور:
+5. أنشئ حساب المدير الأول مرة واحدة فقط، باستخدام نطاق Worker ورمز الإعداد واسم مستخدم وكلمة مرور قوية (12 حرفاً على الأقل):
    ```bash
    curl -X POST https://YOUR-WORKER-DOMAIN/api/setup \
      -H 'content-type: application/json' \
      -d '{"token":"YOUR_SETUP_TOKEN","username":"admin","password":"USE_A_LONG_UNIQUE_PASSWORD"}'
    ```
-   يجب أن تكون كلمة المرور 12 حرفاً على الأقل. بعد إنشاء أول مدير، يغلق مسار الإعداد تلقائياً.
-10. افتح `https://YOUR-WORKER-DOMAIN/admin.html` وسجّل الدخول.
+   بعد إنشاء أول مدير، يغلق مسار الإعداد تلقائياً.
+6. افتح `https://YOUR-WORKER-DOMAIN/admin.html` وسجّل الدخول.
 
 ## تشغيل محلي
 
