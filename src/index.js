@@ -8,7 +8,7 @@ const random = (n=32) => hex(crypto.getRandomValues(new Uint8Array(n)));
 const now = () => Math.floor(Date.now()/1000);
 const units = ['kg','piece','pack','carton','liter','g'];
 const tables = {
-  categories:['name','sort','active'],
+  categories:['name','image_id','sort','active'],
   products:['name','description','price','sale_price','category_id','stock','sku','available','featured','bestseller','unit','images'],
   banners:['title','subtitle','description','button_text','button_link','image_id','mobile_image_id','active','sort'],
   discounts:['code','type','value','min_subtotal','max_uses','active']
@@ -102,7 +102,7 @@ export default {
     return new Response(bytes,{status:200,headers:{'content-type':mime,'content-length':String(bytes.byteLength),'x-content-type-options':'nosniff','cache-control':'no-store','access-control-allow-origin':'*'}});
    }
    if (path==='/api/settings' && method==='GET') return json(await getSettings(DB));
-   if (path==='/api/categories' && method==='GET') return json((await DB.prepare('SELECT id,name,sort FROM categories WHERE active=1 ORDER BY sort,id').all()).results);
+   if (path==='/api/categories' && method==='GET') return json((await DB.prepare('SELECT id,name,image_id,sort FROM categories WHERE active=1 ORDER BY sort,id').all()).results);
    if (path==='/api/banners' && method==='GET') return json((await DB.prepare('SELECT id,title,subtitle,description,button_text,button_link,image_id,mobile_image_id,sort FROM banners WHERE active=1 ORDER BY sort,id').all()).results);
    if (path==='/api/products' && method==='GET') {
     const q=url.searchParams, where=['1=1'], args=[];
@@ -300,7 +300,7 @@ export default {
     }
     if(method==='POST'||method==='PUT') {
       const b=await readJSON(req);
-      if(table==='categories' && !clampText(b.name,80)) return fail('اسم القسم مطلوب',400);
+      if(table==='categories') { if(!clampText(b.name,80)) return fail('اسم القسم مطلوب',400); const imageId=b.image_id===''||b.image_id==null?null:Number(b.image_id); if(imageId!==null&&(!Number.isInteger(imageId)||imageId<1)) return fail('صورة القسم غير صحيحة',400); b.image_id=imageId; b.name=clampText(b.name,80); }
       if(table==='products') {
        const price=Number(b.price),stock=Number(b.stock),sale=b.sale_price===''||b.sale_price==null?null:Number(b.sale_price);
        if(!clampText(b.name,120)||!Number.isFinite(price)||price<0||!Number.isFinite(stock)||stock<0||!units.includes(b.unit||'piece')) return fail('بيانات المنتج غير صحيحة',400);
