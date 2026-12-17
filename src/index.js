@@ -309,7 +309,8 @@ export default {
    }
    return fail('المسار غير موجود',404);
   } catch(error) {
-   return json({error:'حدث خطأ داخلي أثناء معالجة الطلب. راجع إعدادات قاعدة البيانات وسجلات Worker.'},500);
+   console.error('AWLAD_SHEBL_REQUEST_ERROR', {path, method, message: String(error?.message || error), stack: String(error?.stack || '')});
+   return json({error: String(error?.message || 'حدث خطأ داخلي أثناء معالجة الطلب. راجع سجلات Worker.').slice(0,300)},500);
   }
  }
 };
