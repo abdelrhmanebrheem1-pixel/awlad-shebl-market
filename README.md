@@ -35,27 +35,16 @@
    ```bash
    npm install
    ```
-3. أضف رمز إعداد قوي للمدير الأول كـ Secret:
-   ```bash
-   npx wrangler secret put SETUP_TOKEN
-   ```
-4. انشر Worker والملفات الثابتة:
+3. انشر Worker والملفات الثابتة:
    ```bash
    npx wrangler deploy
    ```
-5. أنشئ حساب المدير الأول مرة واحدة فقط، باستخدام نطاق Worker ورمز الإعداد واسم مستخدم وكلمة مرور قوية (12 حرفاً على الأقل):
-   ```bash
-   curl -X POST https://YOUR-WORKER-DOMAIN/api/setup \
-     -H 'content-type: application/json' \
-     -d '{"token":"YOUR_SETUP_TOKEN","username":"admin","password":"USE_A_LONG_UNIQUE_PASSWORD"}'
-   ```
-   بعد إنشاء أول مدير، يغلق مسار الإعداد تلقائياً.
-6. افتح `https://YOUR-WORKER-DOMAIN/admin.html` وسجّل الدخول.
+4. افتح `https://YOUR-WORKER-DOMAIN/admin.html`. إذا لم يوجد أي مدير في قاعدة D1، ستظهر شاشة إنشاء حساب المدير الأول مباشرة. أدخل اسم مستخدم من 3 إلى 40 حرفاً وكلمة مرور لا تقل عن 12 حرفاً، ثم أكد كلمة المرور. سيتم إنشاء الحساب وتسجيل الدخول تلقائياً.
+5. إنشاء المدير الأول متاح مرة واحدة فقط؛ بعد نجاحه تختفي شاشة الإعداد ويظهر نموذج تسجيل الدخول في الزيارات التالية.
 
 ## تشغيل محلي
 
-1. انسخ `.dev.vars.example` إلى `.dev.vars` وضع قيمة محلية قوية لـ `SETUP_TOKEN`.
-2. طبّق migrations محلياً:
+1. طبّق migrations محلياً:
    ```bash
    npx wrangler d1 migrations apply awlad-shebl --local
    ```
@@ -82,7 +71,7 @@
 ## الأمان والتشغيل
 
 - لا ترفع `.dev.vars` أو أي مفاتيح أو أسرار إلى GitHub.
-- `SETUP_TOKEN` يجب أن يبقى Secret في Cloudflare.
+- إنشاء المدير الأول متاح فقط عندما يكون جدول admins فارغاً، ويُنفذ بإدخال ذري يمنع إنشاء أكثر من مدير أول بالتزامن.
 - مسارات الإدارة تتطلب جلسة صالحة، والطلبات المعدّلة تتحقق من Origin عند وجوده.
 - صور الرفع تقبل JPG/PNG/WebP فقط وبحجم محدود.
 - روابط البانر تقبل الروابط الداخلية أو HTTPS فقط.
