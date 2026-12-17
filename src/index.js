@@ -20,7 +20,7 @@ const clampText = (v,n=500) => String(v ?? '').trim().slice(0,n);
 const validPhone = v => /^[0-9+()\-\s]{8,20}$/.test(String(v||''));
 async function passwordHash(password, salt) {
   const key = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
-  return hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode(salt),iterations:210000}, key, 256));
+  return hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode(salt),iterations:100000}, key, 256));
 }
 async function readJSON(req) {
   try { return await req.json(); } catch { throw new Error('صيغة البيانات غير صحيحة'); }
