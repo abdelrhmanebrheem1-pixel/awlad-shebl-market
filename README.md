@@ -1,4 +1,4 @@
-# عطارة أولاد شبل — AWLAD SHEBL MARKET & ATTAR
+# ماركت وعطارة شومان — SHOMAN MARKET & ATTAR
 
 متجر إلكتروني عربي RTL للماركت والعطارة، بهوية كحلي وذهبي وكريمي، ولوحة إدارة عربية. يعمل المشروع على Cloudflare Workers + D1 + Static Assets ولا يستخدم R2.
 
