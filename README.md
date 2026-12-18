@@ -1,4 +1,4 @@
-# ماركت وعطارة شومان — SHOMAN MARKET & ATTAR
+# هايبر الطاهره — HYPER ALTAHARA
 
 متجر إلكتروني عربي RTL للماركت والعطارة، بهوية كحلي وذهبي وكريمي، ولوحة إدارة عربية. يعمل المشروع على Cloudflare Workers + D1 + Static Assets ولا يستخدم R2.
 
