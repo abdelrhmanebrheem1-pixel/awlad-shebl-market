@@ -10,7 +10,7 @@ const now = () => Math.floor(Date.now()/1000);
 const units = ['kg','piece','pack','carton','liter','g'];
 const tables = {
   categories:['name','image_id','sort','active'],
-  products:['name','description','price','sale_price','category_id','stock','sku','available','featured','bestseller','unit','sales_type','images'],
+  products:['name','description','price','sale_price','category_id','stock','sku','available','featured','bestseller','unit','images'],
   banners:['title','subtitle','description','button_text','button_link','image_id','mobile_image_id','active','sort'],
   discounts:['code','type','value','min_subtotal','max_uses','active']
 };
@@ -109,7 +109,6 @@ export default {
     const q=url.searchParams, where=['1=1'], args=[];
     if(q.get('q')) { where.push('name LIKE ?'); args.push('%'+clampText(q.get('q'),80)+'%'); }
     if(q.get('cat') && /^\d+$/.test(q.get('cat'))) { where.push('category_id=?'); args.push(Number(q.get('cat'))); }
-    if(['retail','wholesale'].includes(q.get('sales'))) { where.push('sales_type=?'); args.push(q.get('sales')); }
     for(const f of ['featured','bestseller']) if(q.get(f)==='1') where.push(`${f}=1`);
     if(q.get('offers')==='1') where.push('sale_price IS NOT NULL AND sale_price<price');
     where.push('available=1');
@@ -118,13 +117,13 @@ export default {
     const order=sort==='price_asc'?'COALESCE(sale_price,price) ASC,id DESC':sort==='price_desc'?'COALESCE(sale_price,price) DESC,id DESC':q.get('new')==='1'?'created DESC,id DESC':'id DESC';
     const sql=`FROM products WHERE ${where.join(' AND ')}`;
     const [rows,count]=await Promise.all([
-      DB.prepare(`SELECT id,name,description,price,sale_price,category_id,stock,sku,available,featured,bestseller,unit,sales_type,images,created ${sql} ORDER BY ${order} LIMIT ? OFFSET ?`).bind(...args,limit,offset).all(),
+      DB.prepare(`SELECT id,name,description,price,sale_price,category_id,stock,sku,available,featured,bestseller,unit,images,created ${sql} ORDER BY ${order} LIMIT ? OFFSET ?`).bind(...args,limit,offset).all(),
       DB.prepare(`SELECT COUNT(*) AS total ${sql}`).bind(...args).first()
     ]);
     return json({items:rows.results,total:count.total,page,limit});
    }
    if ((match=path.match(/^\/api\/products\/(\d+)$/)) && method==='GET') {
-    const p=await DB.prepare('SELECT id,name,description,price,sale_price,category_id,stock,unit,sales_type,images,sku FROM products WHERE id=? AND available=1').bind(match[1]).first();
+    const p=await DB.prepare('SELECT id,name,description,price,sale_price,category_id,stock,unit,images,sku FROM products WHERE id=? AND available=1').bind(match[1]).first();
     return p?json(p):fail('المنتج غير موجود',404);
    }
    if (path==='/api/orders' && method==='POST') {
@@ -186,7 +185,14 @@ export default {
     const asset=await env.ASSETS.fetch(req);
     if([ '/', '/index.html', '/admin.html', '/store.js', '/admin.js' ].includes(path) && asset.ok) {
       let body=await asset.text();
-      body=body.replaceAll('هايبر الطاهره','هايبر أولاد يوسف').replaceAll('HYPER ALTAHARA','HYPER AWLAD YOUSSEF');
+      body=body.replaceAll('عطارة أولاد شبل','هايبر الطاهره')
+        .replaceAll('أولاد شبل','هايبر الطاهره')
+        .replaceAll('اولاد شبل','هايبر الطاهره')
+        .replaceAll('AWLAD SHEBL MARKET & ATTAR','HYPER ALTAHARA')
+        .replaceAll('SHOMAN MARKET & ATTAR','HYPER ALTAHARA')
+        .replaceAll('ماركت وعطارة شومان','هايبر الطاهره')
+        .replaceAll('شومان','الطاهره')
+        .replaceAll('SHOMAN','ALTAHARA');
       const headers=new Headers(asset.headers);
       headers.delete('content-length'); headers.delete('etag');
       headers.set('cache-control','no-store');
@@ -311,7 +317,7 @@ export default {
        }
        let images=b.images??'[]'; if(Array.isArray(images)) images=JSON.stringify(images);
        try { const parsed=JSON.parse(images); if(!Array.isArray(parsed)||parsed.length>12||parsed.some(x=>!Number.isInteger(Number(x))||Number(x)<1)) return fail('قائمة صور المنتج غير صحيحة',400); } catch { return fail('قائمة صور المنتج غير صحيحة',400); }
-       Object.assign(b,{name:clampText(b.name,120),description:clampText(b.description,3000),price,sale_price:sale,stock,images,sku:clampText(b.sku,80),unit:b.unit||'piece',sales_type:b.sales_type==='wholesale'?'wholesale':'retail'});
+       Object.assign(b,{name:clampText(b.name,120),description:clampText(b.description,3000),price,sale_price:sale,stock,images,sku:clampText(b.sku,80),unit:b.unit||'piece'});
       }
       if(table==='banners') {
        b.title=clampText(b.title,160);b.subtitle=clampText(b.subtitle,160);b.description=clampText(b.description,500);b.button_text=clampText(b.button_text,40);
