@@ -188,8 +188,8 @@ export default {
       body=body.replaceAll('الاسراء للأسماك المجمدة','الاسراء للأسماك المجمدة')
         .replaceAll('الاسراء للأسماك المجمدة','الاسراء للأسماك المجمدة')
         .replaceAll('الاسراء للأسماك المجمدة','الاسراء للأسماك المجمدة')
-        .replaceAll('AL-ESRAA FROZEN SEAFOOD','HYPER ALTAHARA')
-        .replaceAll('AL-ESRAA FROZEN SEAFOOD','HYPER ALTAHARA')
+        .replaceAll('AL-ESRAA FROZEN SEAFOOD','AL-ESRAA FROZEN SEAFOOD')
+        .replaceAll('AL-ESRAA FROZEN SEAFOOD','AL-ESRAA FROZEN SEAFOOD')
         .replaceAll('الاسراء للأسماك المجمدة','الاسراء للأسماك المجمدة')
         .replaceAll('الاسراء للأسماك المجمدة','الطاهره')
         .replaceAll('AL-ESRAA','ALTAHARA');
