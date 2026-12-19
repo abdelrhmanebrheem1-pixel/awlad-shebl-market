@@ -7,4 +7,4 @@ CREATE TABLE images(id INTEGER PRIMARY KEY,mime TEXT,data BLOB);
 CREATE TABLE banners(id INTEGER PRIMARY KEY,title TEXT,subtitle TEXT,description TEXT,button_text TEXT,button_link TEXT,image_id INTEGER,mobile_image_id INTEGER,active INTEGER DEFAULT 1,sort INTEGER DEFAULT 0);
 CREATE TABLE orders(id INTEGER PRIMARY KEY,code TEXT UNIQUE,name TEXT,phone TEXT,address TEXT,items TEXT,subtotal REAL,shipping REAL,total REAL,status TEXT DEFAULT 'new',created INTEGER DEFAULT (unixepoch()));
 CREATE TABLE settings(k TEXT PRIMARY KEY,v TEXT);
-INSERT INTO settings VALUES('whatsapp',''),('shipping_fee','0'),('store_name','عطارة أولاد شبل');
+INSERT INTO settings VALUES('whatsapp',''),('shipping_fee','0'),('store_name','الاسراء للأسماك المجمدة');
