@@ -35,3 +35,5 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none!important}
 .category-card.selected{outline:3px solid var(--gold);outline-offset:2px}
 @media(max-width:900px){.category-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.category-card{min-height:165px}.category-card b{font-size:18px}}
 @media(max-width:560px){.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.category-card{min-height:150px;border-radius:12px}.category-card b{font-size:17px;padding:10px 5px 13px}.category-card .category-icon{width:58px;height:58px;font-size:26px}}
+
+.sales-switch{display:flex;justify-content:center;gap:12px;margin:0 auto 28px}.sales-option{min-width:150px;padding:13px 28px;border:1px solid #0b663b;border-radius:10px;background:#fff;color:#075c35;font-weight:900;font-size:16px;cursor:pointer;transition:.2s}.sales-option.active,.sales-option:hover{background:#08713f;color:#fff;box-shadow:0 8px 24px #075c3522}.hero.has-banner .hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22}.brand-mark img{border-radius:10px}
