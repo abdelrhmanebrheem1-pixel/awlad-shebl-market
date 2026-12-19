@@ -35,3 +35,84 @@ button:disabled{opacity:.55;cursor:not-allowed;transform:none!important}
 .category-card.selected{outline:3px solid var(--gold);outline-offset:2px}
 @media(max-width:900px){.category-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.category-card{min-height:165px}.category-card b{font-size:18px}}
 @media(max-width:560px){.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.category-card{min-height:150px;border-radius:12px}.category-card b{font-size:17px;padding:10px 5px 13px}.category-card .category-icon{width:58px;height:58px;font-size:26px}}
+
+/* AL-ESRAA premium black & gold seafood-app storefront */
+:root{--navy:#080808;--navy2:#111;--navy3:#1c1a14;--gold:#c5a34a;--gold2:#f0d77d;--cream:#11100d;--paper:#171614;--ink:#f4edda;--muted:#aaa18e;--line:#393225;--shadow:0 14px 35px #0009}
+body.store-page{background:#090909;color:#f5f0e4}
+.topline{background:#050505;color:#c9b778;border-bottom:1px solid #5c4920}
+.site-header{background:#0b0b0b;color:#f4e8c2}
+.brand b,.section-head h2,.category-card b,.product-info h3{color:#f3e6bc}
+.brand-mark{background:#14120d;border:1px solid var(--gold);color:var(--gold2);border-radius:50%;box-shadow:0 0 18px #c5a34a22}
+.brand small,.footer-brand small{color:var(--gold)}
+.search-wrap{background:#171511;border-color:#574a2b}
+.search-wrap input{color:#fff}.search-wrap button{background:#c5a34a;color:#080808}
+.icon-btn,.cart-btn{background:#171511;color:#f0d77d;border-color:#5c4a22}
+.cart-btn{background:#c5a34a;color:#090909}
+.main-nav{background:#0b0b0b;color:#e7d39a;border-color:#39301d}
+.hero{background-color:#080808}
+.hero:before{background:radial-gradient(circle at 75% 20%,#d0ae5c22,transparent 34%),linear-gradient(90deg,#05050555,#050505bb)}
+.hero p{color:#e4dcc9}
+.trust-strip{background:#11100d;border-color:#3d321e}
+.trust-strip div{color:#d6cba9;border-color:#3d321e}
+.section{background:#0a0a09}
+.section-note{color:#a99d7d}
+.category-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
+.category-card{min-height:150px;background:transparent;border:0;border-radius:0;justify-content:center;gap:10px;padding:8px}
+.category-card .category-photo{position:relative;inset:auto;width:104px;height:104px;object-fit:cover;border-radius:50%;border:3px solid #c5a34a;padding:4px;background:#15130e;box-shadow:0 0 0 2px #3c3018}
+.category-card:has(.category-photo)::after{display:none}
+.category-card .category-icon{width:104px;height:104px;border:3px solid #c5a34a;background:#17140e;color:#f0d77d;font-size:35px;box-shadow:0 0 0 2px #3c3018}
+.category-card b{font-size:13px;text-align:center}
+.category-card:hover{transform:translateY(-3px);box-shadow:none}
+.products-section{background:#0d0c0a}
+.filters .filter,.filters select,.outline-btn{background:#171511;border-color:#514326;color:#e8d39a}
+.filters .filter.on,.filters .filter:hover{background:#c5a34a;color:#080808;border-color:#c5a34a}
+.product-card{background:#15130f;border:1px solid #4a3b1e;border-radius:15px;box-shadow:0 8px 24px #0008}
+.product-photo{height:210px;background:#0b0a08;padding:12px}
+.product-photo img{border-radius:50%;border:3px solid #c5a34a;padding:5px;background:#18150e;object-fit:cover;max-width:190px;max-height:190px}
+.photo-placeholder{color:#b99a4c}
+.product-info h3{color:#f0dda7}
+.product-desc{color:#b4aa95}
+.price-line{color:#e5c66d}
+.add-btn{background:linear-gradient(135deg,#e4c76d,#ae8732);color:#090909;border-radius:20px}
+.sale-tag{background:#d4b45c}
+.bottom-callout{background:linear-gradient(120deg,#17140e,#292111);border:1px solid #80652b}
+footer{background:#050505;border-top:1px solid #4a391b}
+footer .footer-brand b{color:#f3e6bc}
+footer p{color:#b9ae96}
+.footer-links{color:#e5c66d}
+.drawer{background:#11100d;color:#f0e5c8}
+.drawer-head h3,.checkout h4{color:#f0d77d}
+.cart-row{border-color:#40351f}
+.cart-summary{background:#1c1911;color:#eee1bd}
+.checkout input,.checkout textarea{background:#191711;border-color:#57492b;color:#fff}
+.empty{color:#b9ad92}
+.mobile-dock{display:none}
+@media(max-width:600px){
+ .topline{display:none}
+ .site-header{padding:12px 4%;background:#080808}
+ .brand{min-width:0}
+ .main-nav{display:none}
+ .hero{min-height:310px;padding:28px 6%}
+ .hero.has-banner{aspect-ratio:1.55/1;min-height:0}
+ .trust-strip{grid-template-columns:repeat(2,1fr);padding:13px 4%;gap:10px}
+ .section{padding:30px 4%}
+ .section-head{margin-bottom:18px}
+ .category-grid{display:flex;overflow-x:auto;gap:10px;padding:5px 2px 14px;scroll-snap-type:x mandatory}
+ .category-card{flex:0 0 112px;min-height:130px;scroll-snap-align:start}
+ .category-card .category-photo,.category-card .category-icon{width:82px;height:82px}
+ .category-card b{font-size:10px;line-height:1.5}
+ .grid{gap:9px}
+ .product-photo{height:142px;padding:8px}
+ .product-photo img{max-width:125px;max-height:125px}
+ .product-info{padding:9px}
+ .product-info h3{color:#f0dda7}
+ .bottom-callout{margin-bottom:92px}
+ footer{padding-bottom:90px}
+ body.store-page{padding-bottom:68px}
+ .mobile-dock{position:fixed;z-index:30;display:flex;left:12px;right:12px;bottom:10px;height:62px;align-items:center;justify-content:space-around;background:#171613;border:1px solid #8a6d2d;border-radius:22px;box-shadow:0 8px 28px #000b;padding:4px 7px}
+ .mobile-dock a,.mobile-dock button{display:flex;flex:1;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:none;border:0;color:#d6c69b;padding:2px}
+ .mobile-dock span{font-size:21px;line-height:1.2;position:relative}
+ .mobile-dock small{font-size:9px;color:#c7b98f}
+ .mobile-dock button span{font-size:18px}
+ .mobile-dock i{position:absolute;top:-5px;right:-9px;font-style:normal;background:#c5a34a;color:#080808;border-radius:50%;font-size:9px;min-width:15px;height:15px;text-align:center;line-height:15px}
+}
