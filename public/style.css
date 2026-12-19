@@ -118,3 +118,24 @@ footer p{color:#b9ae96}
 }
 
 .showcase-section{background:#0a0a09;border-top:1px solid #302719}.showcase-section .section-head{align-items:center}.showcase-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.showcase-grid .product-card{position:relative;min-width:0}.showcase-grid .product-photo{height:190px}.showcase-grid .product-photo img{width:160px;height:160px;object-fit:cover;border-radius:50%;border:3px solid #c5a34a;padding:4px;background:#17140e}.showcase-grid .product-info{padding:13px}.showcase-grid .product-desc{min-height:0}.showcase-grid .sale-tag{z-index:2;right:12px;top:12px;background:#c5a34a;color:#080808;border-radius:20px;padding:4px 11px;font-weight:900}.shelf-empty{grid-column:1/-1;text-align:center;color:#b9ad92;background:#15130f;border:1px dashed #68532a;border-radius:14px;padding:25px 14px;font-size:13px}.offers-section{background:linear-gradient(180deg,#12100b,#090909)}.offers-section .product-card{border-color:#8a6d2d}.offers-section .sale-tag{background:#e2c66b}@media(max-width:600px){.showcase-grid{display:flex;overflow-x:auto;gap:11px;padding:4px 2px 14px;scroll-snap-type:x mandatory}.showcase-grid .product-card{flex:0 0 66%;scroll-snap-align:start}.showcase-grid .product-photo{height:155px}.showcase-grid .product-photo img{width:125px;height:125px}.showcase-grid .product-info{padding:10px}.showcase-grid .product-info h3{font-size:13px}.showcase-section .section-head{gap:8px}.showcase-section .outline-btn{white-space:nowrap;padding:8px 10px;font-size:11px}}
+/* Dark gold featured shelves inspired by the requested storefront reference */
+.showcase-section{background:#090909;padding-top:48px;padding-bottom:48px;color:#f6f0df}
+.showcase-section .section-head h2{color:#e6cc7a;font-size:clamp(23px,3vw,30px)}
+.showcase-section .section-head .eyebrow{color:#c7a44d}
+.showcase-section .section-note{color:#a99c7b}
+.showcase-section .outline-btn{background:#17150f;color:#e6cc7a;border-color:#76602c}
+.showcase-grid .showcase-product-card{background:linear-gradient(155deg,#171611,#0d0d0c);border:1px solid #514322;border-radius:18px;overflow:hidden;box-shadow:0 8px 25px #0008}
+.showcase-grid .showcase-product-card .product-photo{height:190px;background:transparent;display:grid;place-items:center;padding:14px}
+.showcase-grid .showcase-product-card .product-photo img{width:148px;height:148px;object-fit:cover;border-radius:50%;border:5px solid #e7d99b;padding:4px;background:#17150e;box-shadow:0 0 0 2px #9d7d34}
+.showcase-grid .showcase-product-card .photo-placeholder{width:148px;height:148px;border:5px solid #e7d99b;border-radius:50%;display:grid;place-items:center;background:#1c1a13;color:#d5b65b}
+.showcase-grid .showcase-product-card .product-info{text-align:center;padding:12px 13px 16px}
+.showcase-grid .showcase-product-card .product-info h3{color:#e8d38b;font-size:15px;font-weight:900}
+.showcase-grid .showcase-product-card .product-desc{color:#a9a18d;font-size:10px}
+.showcase-grid .showcase-product-card .price-line{justify-content:center;color:#f0d477;font-size:14px;flex-wrap:wrap}
+.showcase-grid .showcase-product-card .price-line small{color:#a9a18d}
+.showcase-grid .showcase-product-card .add-btn{background:#c5a34a;color:#111;border-radius:20px}
+.showcase-grid .showcase-product-card .sale-tag{right:10px;top:10px;border-radius:18px;padding:4px 9px}
+.showcase-grid .showcase-product-card .bestseller-tag{background:#d4bd6e;color:#17130a}
+.offers-section{background:linear-gradient(180deg,#141108,#090909)}
+.offers-section .showcase-product-card{border-color:#8d7137}
+@media(max-width:600px){.showcase-section{padding:38px 5%}.showcase-grid .showcase-product-card{flex:0 0 68%;}.showcase-grid .showcase-product-card .product-photo{height:155px}.showcase-grid .showcase-product-card .product-photo img,.showcase-grid .showcase-product-card .photo-placeholder{width:120px;height:120px;border-width:4px}.showcase-grid .showcase-product-card .product-info h3{font-size:14px}}
