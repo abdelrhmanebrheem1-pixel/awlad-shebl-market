@@ -185,14 +185,15 @@ export default {
     const asset=await env.ASSETS.fetch(req);
     if([ '/', '/index.html', '/admin.html', '/store.js', '/admin.js' ].includes(path) && asset.ok) {
       let body=await asset.text();
-      body=body.replaceAll('الاسراء للأسماك المجمدة','الاسراء للأسماك المجمدة')
-        .replaceAll('الاسراء للأسماك المجمدة','الاسراء للأسماك المجمدة')
-        .replaceAll('الاسراء للأسماك المجمدة','الاسراء للأسماك المجمدة')
-        .replaceAll('AL-ESRAA FROZEN SEAFOOD','AL-ESRAA FROZEN SEAFOOD')
-        .replaceAll('AL-ESRAA FROZEN SEAFOOD','AL-ESRAA FROZEN SEAFOOD')
-        .replaceAll('الاسراء للأسماك المجمدة','الاسراء للأسماك المجمدة')
-        .replaceAll('الاسراء للأسماك المجمدة','الطاهره')
-        .replaceAll('AL-ESRAA','ALTAHARA');
+      body=body.replaceAll('عطارة أولاد شبل','الاسراء للأسماك المجمدة')
+        .replaceAll('أولاد شبل','الاسراء للأسماك المجمدة')
+        .replaceAll('اولاد شبل','الاسراء للأسماك المجمدة')
+        .replaceAll('هايبر الطاهره','الاسراء للأسماك المجمدة')
+        .replaceAll('HYPER ALTAHARA','AL-ESRAA FROZEN SEAFOOD')
+        .replaceAll('SHOMAN MARKET & ATTAR','AL-ESRAA FROZEN SEAFOOD')
+        .replaceAll('ماركت وعطارة شومان','الاسراء للأسماك المجمدة')
+        .replaceAll('شومان','الاسراء للأسماك المجمدة')
+        .replaceAll('SHOMAN','AL-ESRAA FROZEN SEAFOOD');
       const headers=new Headers(asset.headers);
       headers.delete('content-length'); headers.delete('etag');
       headers.set('cache-control','no-store');
