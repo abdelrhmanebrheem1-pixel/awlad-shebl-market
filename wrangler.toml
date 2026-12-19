@@ -1,6 +1,7 @@
-name = "awlad-shebl-market"
+name = "al-esraa"
 main = "src/index.js"
-compatibility_date = "2026-12-16"
+compatibility_date = "2026-12-19"
+workers_dev = true
 
 [assets]
 directory = "./public"
