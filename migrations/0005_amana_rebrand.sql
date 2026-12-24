@@ -1,4 +1,4 @@
--- Rebrand the store and replace the old seafood catalog with butcher and market sections.
+-- Rebrand the store and replace the old catalog with butcher and market sections.
 -- Keep historical orders, admins, sessions, discounts, banners and uploaded images intact.
 DELETE FROM products;
 DELETE FROM categories;
