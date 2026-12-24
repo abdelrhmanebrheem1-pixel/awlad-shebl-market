@@ -1,4 +1,4 @@
-# الاسراء للأسماك المجمدة — AL-ESRAA FROZEN SEAFOOD
+# جزارة وماركت الأمانة — AL-AMANA BUTCHERY & MARKET
 
 متجر إلكتروني عربي RTL للماركت والعطارة، بهوية كحلي وذهبي وكريمي، ولوحة إدارة عربية. يعمل المشروع على Cloudflare Workers + D1 + Static Assets ولا يستخدم R2.
 
@@ -26,7 +26,7 @@
 
 ## إعداد GitHub وCloudflare
 
-تم إنشاء قاعدة D1 باسم `al-esraa-frozen-seafood` وربط معرّفها بالفعل داخل `wrangler.toml`. كما تم تطبيق ملفات migrations الأربعة على القاعدة البعيدة وتسجيلها في `d1_migrations`. لا تنشئ قاعدة ثانية ولا تستبدل معرّف القاعدة الحالي.
+تم إنشاء قاعدة D1 باسم `awlad-shebl` وربط معرّفها بالفعل داخل `wrangler.toml`. كما تم تطبيق ملفات migrations الأربعة على القاعدة البعيدة وتسجيلها في `d1_migrations`. لا تنشئ قاعدة ثانية ولا تستبدل معرّف القاعدة الحالي.
 
 لإعداد Worker لأول مرة:
 
@@ -46,7 +46,7 @@
 
 1. طبّق migrations محلياً:
    ```bash
-   npx wrangler d1 migrations apply al-esraa-frozen-seafood --local
+   npx wrangler d1 migrations apply awlad-shebl --local
    ```
 3. شغّل:
    ```bash
