@@ -52,7 +52,7 @@ body.store-page{background:#211f20;color:#f5f0e4}
 .hero{background-color:#211f20}
 .hero:before{background:radial-gradient(circle at 75% 20%,#d0ae5c22,transparent 34%),linear-gradient(90deg,#17141655,#171416bb)}
 .hero p{color:#e4dcc9}
-.trust-strip{background:#39282c00d;border-color:#3d321e}
+.trust-strip{background:#f7f3ee;border-color:#3d321e}
 .trust-strip div{color:#d6cba9;border-color:#3d321e}
 .section{background:#f7f3ee}
 .section-note{color:#a99d7d}
@@ -80,7 +80,7 @@ footer{background:#171416;border-top:1px solid #e9e5dc}
 footer .footer-brand b{color:#f3e6bc}
 footer p{color:#7d8793}
 .footer-links{color:#b88a42}
-.drawer{background:#39282c00d;color:#f0e5c8}
+.drawer{background:#f7f3ee;color:#f0e5c8}
 .drawer-head h3,.checkout h4{color:#e3c37b}
 .cart-row{border-color:#e9e5dc}
 .cart-summary{background:#f7f3ee;color:#eee1bd}
