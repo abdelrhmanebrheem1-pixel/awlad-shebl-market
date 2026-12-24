@@ -1,8 +1,8 @@
 {
-  "name": "awlad-shebl-market-attar",
+  "name": "awlad-shebl-market",
   "version": "1.1.0",
   "private": true,
-  "description": "Arabic RTL grocery and attar e-commerce store on Cloudflare Workers and D1",
+  "description": "Arabic RTL butcher and market e-commerce store on Cloudflare Workers and D1",
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
